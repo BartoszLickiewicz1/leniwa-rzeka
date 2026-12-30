@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Lazy River</title>
+<link rel="stylesheet" href="css/tv.css">
+</head>
+<body data-phase="lobby">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="duck" viewBox="0 0 24 20">
+    <path d="M2 11 Q4 13 8 11 Q9 9 10 8 A5 5 0 1 1 18 9 Q21 12 19 16 Q17 19 11 19 Q3 19 2 11Z" fill="#e3b92f"/>
+    <path d="M18 5 L23 6 L18 8Z" fill="#b8541c"/><circle cx="15.5" cy="5" r="1" fill="#0a0a08"/>
+  </symbol>
+</svg>
+
+<aside id="debug" lang="pl" hidden></aside>
+<main id="tv">
+  <canvas id="river"></canvas>
+  <div id="labels"></div>
+  <div id="reactions"></div>
+  <canvas id="story"></canvas>
+
+  <div class="hud"><span>PLAY</span><span id="hud-depth"></span><span id="hud-round"></span></div>
+
+  <section id="lobby">
+    <div class="langs" role="group" aria-label="Language / J&#281;zyk"><button data-lang="pl">Polski</button><button data-lang="en">English</button></div>
+    <h1 data-t="title"></h1>
+    <ul id="ev-errors" lang="pl"></ul>
+    <div id="join-ready" hidden>
+      <div id="qr"></div>
+      <div>
+        <p data-t="scan"></p>
+        <p id="room-url"></p>
+        <p data-t="roomCode"></p>
+        <p id="room-code"></p>
+      </div>
+    </div>
+    <p id="join-note"></p>
+    <p id="lobby-count"></p>
+    <div class="buttons">
+      <button id="start" class="primary" disabled data-t="begin"></button>
+      <button id="play-story" data-t="playStory"></button>
+      <button data-credits data-t="creditsOpen"></button>
+      <button id="add-phone" data-t="addPhone"></button>
+      <button id="add-bot" data-t="addBot"></button>
+    </div>
+  </section>
+
+  <section id="event">
+    <div class="ev-head">
+      <h2 id="ev-title"></h2>
+      <p id="ev-text"></p>
+    </div>
+    <ol id="ev-options"></ol>
+    <div class="ev-bar"><div id="ev-timer"></div></div>
+  </section>
+
+  <p id="choice"></p>
+
+  <p id="soul"></p>
+  <section id="fate"><p id="fate-name"></p><h2 id="fate-text"></h2></section>
+
+
+  <p id="subtitle" aria-live="polite"></p>
+
+  <!-- after a game it begins with how it ended -->
+  <section id="credits" hidden>
+    <div id="credits-roll">
+      <div id="finale"><p id="rule"></p><ol id="verdicts"></ol><p id="last-line"></p></div>
+      <div id="credits-list"></div>
+    </div>
+    <button id="credits-close" title="Esc" data-t="leaveStory"></button>
+  </section>
+
+  <div class="tools">
+    <button id="leave-story" title="Esc" data-t="leaveStory"></button>
+    <button id="skip" title="Space" data-t="skip"></button>
+    <button id="mute" title="M"></button>
+    <button id="debug-toggle" title="D" data-t="debug"></button>
+  </div>
+</main>
+<aside id="sims"></aside>
+
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://unpkg.com/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/narrator.js"></script>
+<script src="eventy.js" charset="utf-8"></script>
+<script src="js/geometry.js"></script>
+<script src="js/world.js"></script>
+<script src="js/subtle.js"></script>
+<script src="js/events.js"></script>
+
+<script src="js/game.js"></script>
+<script src="js/net.js"></script>
+<script src="js/stage.js"></script>
+<script src="js/music.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/debug.js"></script>
+<script src="js/story.js"></script>
+<script src="js/tv.js"></script>
+</body>
+</html>
